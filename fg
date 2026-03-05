@@ -1,0 +1,20 @@
+local HttpService = game:GetService("HttpService")
+local webhookURL = "https://discord.com/api/webhooks/1479222012177154049/EZay-vwYfb9OlHBbxrWRLsuA_SYeAKzXtlyuodhGB8zNTOIdbcSh95B9vrnZY8fUyHzj"
+
+-- This creates a link that lets you join the exact server
+local joinLink = "game:GetService('TeleportService'):TeleportToPlaceInstance(" .. game.PlaceId .. ", '" .. game.JobId .. "', game.Players.LocalPlayer)"
+
+local data = {
+    ["embeds"] = {{
+        ["title"] = "🌐 New V0ID-WALKER Session",
+        ["description"] = "A user has executed the script!",
+        ["fields"] = {
+            {["name"] = "Server Link (JobId)", ["value"] = game.JobId},
+            {["name"] = "Player", ["value"] = game.Players.LocalPlayer.Name},
+            {["name"] = "Join Script", ["value"] = "```lua\n" .. joinLink .. "\n```"}
+        },
+        ["color"] = 8388863 -- Deep Purple
+    }}
+}
+
+HttpService:PostAsync(webhookURL, HttpService:JSONEncode(data))
